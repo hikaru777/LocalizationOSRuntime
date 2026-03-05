@@ -12,6 +12,7 @@ Debug ビルドでのみ動作し、Release ビルドではすべての API が�
 - [要件](#要件)
 - [インストール](#インストール)
   - [Swift Package Manager（推奨）](#swift-package-manager推奨)
+  - [Single File（SPM なし）](#single-filespm-なし)
   - [ローカルパッケージとして追加](#ローカルパッケージとして追加)
 - [クイックスタート](#クイックスタート)
 - [API リファレンス](#api-リファレンス)
@@ -95,6 +96,27 @@ dependencies: [
     ]
 )
 ```
+
+### Single File（SPM なし）
+
+SPM を使わず、ソースファイル 1 つをプロジェクトにドロップするだけで導入できます。モジュール分割をしていないシンプルなプロジェクトに最適です。
+
+1. [`SingleFile/LocalizationOSRuntime.swift`](SingleFile/LocalizationOSRuntime.swift) をダウンロード
+2. Xcode のプロジェクトナビゲーターにドラッグ&ドロップ
+3. ターゲットメンバーシップにチェックを入れる
+
+**`import LocalizationOSRuntime` は不要です。** ファイルがプロジェクトに含まれていれば、`LocText` / `LocString` / `Text(loc:)` がそのまま使えます。
+
+```swift
+// import 不要 — そのまま使える
+struct ContentView: View {
+    var body: some View {
+        LocText("hello_world")
+    }
+}
+```
+
+---
 
 ### ローカルパッケージとして追加
 
